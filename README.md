@@ -1,47 +1,33 @@
-# homebrew-netspeed-cli
+# Homebrew tap for Netspeed CLI
 
-Homebrew tap for [netspeed-cli](https://github.com/mapleDevJS/netspeed-cli) — a command-line internet bandwidth tester using speedtest.net servers.
+Install [Netspeed CLI](https://github.com/mapleDevJS/netspeed-cli), a terminal tool for measuring internet speed and latency, via Homebrew on macOS or Linux.
 
-## Install
+## Install and verify
 
-```bash
-brew install mapleDevJS/homebrew-netspeed-cli/netspeed-cli
+```sh
+brew install mapleDevJS/tap/netspeed-cli
+netspeed-cli --version
 ```
 
-## Features
+Homebrew adds the tap automatically. This formula currently builds from source and installs Rust as a build dependency when needed. The first install can take longer than downloading a binary. If you prefer not to build from source, use the official [release binaries and checksums](https://github.com/mapleDevJS/netspeed-cli/releases/latest).
 
-- Download, upload, and latency testing against speedtest.net servers
-- Latency under load with jitter measurement
-- Peak speed detection
-- Connection quality rating (Excellent → Poor)
-- Real server distance via haversine formula
-- Multiple output formats: simple, JSON, CSV
-- Shell completions (bash, zsh, fish)
-- Persistent test history
+To run your first test, use `netspeed-cli`. The default mode contacts Speedtest.net and a selected test server. See the [CLI quick start](https://github.com/mapleDevJS/netspeed-cli#quick-start) for usage, privacy, and third-party service terms.
 
-## Usage
+## Update or uninstall
 
-```bash
-netspeed-cli
-netspeed-cli --json
-netspeed-cli --csv
-netspeed-cli --bytes
-netspeed-cli --server 1234
-netspeed-cli --list
-```
-
-## Update
-
-```bash
-brew upgrade netspeed-cli
-```
-
-## Uninstall
-
-```bash
+```sh
+brew update
+brew upgrade mapleDevJS/tap/netspeed-cli
+# To remove the package:
 brew uninstall netspeed-cli
 ```
 
-## License
+If Homebrew still shows the old `mapleDevJS/netspeed-cli` tap, see the [migration instructions](https://github.com/mapleDevJS/netspeed-cli#homebrew-macoslinux---recommended) in the upstream README.
 
-MIT
+## Get help
+
+- **Homebrew install, upgrade, or formula issue:** [open an issue in this tap](https://github.com/mapleDevJS/homebrew-tap/issues/new/choose).
+- **CLI behavior, measurements, or feature requests:** [go to Netspeed CLI issues](https://github.com/mapleDevJS/netspeed-cli/issues).
+- **Security reports:** follow the [security policy](SECURITY.md); do not use public issues.
+
+The [upstream release workflow](https://github.com/mapleDevJS/netspeed-cli/blob/main/HOMEBREW_PUBLISHING.md) owns formula generation. See [Contributing](CONTRIBUTING.md) for tap changes. This tap is [MIT licensed](LICENSE).
