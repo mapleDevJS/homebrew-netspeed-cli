@@ -1,0 +1,71 @@
+name: Tap CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tap-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-install:
+    name: Homebrew source install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    env:
+      FORMULA: mapledevjs/tap/netspeed-cli
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: Set up Homebrew and check out this tap
+        uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c # 2026.07.10.1
+        with:
+          stable: true
+
+      - name: Verify the tap checkout and formula
+        shell: bash
+        run: |
+          set -euo pipefail
+          tap_dir="$(brew --repository mapledevjs/tap)"
+          actual_sha="$(git -C "$tap_dir" rev-parse HEAD)"
+          if [[ "$actual_sha" != "$GITHUB_SHA" ]]; then
+            printf 'Expected tap commit %s, found %s\n' "$GITHUB_SHA" "$actual_sha" >&2
+            exit 1
+          fi
+          test -f "$tap_dir/Formula/netspeed-cli.rb"
+          brew audit --strict "$FORMULA"
+
+      - name: Install the candidate formula from source
+        shell: bash
+        run: brew install --build-from-source "$FORMULA"
+
+      - name: Check the installed CLI without running a speed test
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix="$(brew --prefix "$FORMULA")"
+          cli="$prefix/bin/netspeed-cli"
+          expected_version="$(brew info --json=v2 "$FORMULA" | jq -er '.formulae[0].versions.stable | select(length > 0)')"
+          actual_version="$("$cli" --version)"
+          if [[ "$actual_version" != "netspeed-cli $expected_version" ]]; then
+            printf 'Expected netspeed-cli %s, got %s\n' "$expected_version" "$actual_version" >&2
+            exit 1
+          fi
+          brew test "$FORMULA"
+          for path in \
+            "share/man/man1/netspeed-cli.1" \
+            "etc/bash_completion.d/netspeed-cli" \
+            "share/zsh/site-functions/_netspeed-cli" \
+            "share/fish/vendor_completions.d/netspeed-cli.fish"; do
+            test -s "$prefix/$path" || { printf 'Missing or empty: %s\n' "$prefix/$path" >&2; exit 1; }
+          done
