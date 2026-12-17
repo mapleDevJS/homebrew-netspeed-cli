@@ -1,0 +1,29 @@
+name: Homebrew install or upgrade issue
+description: Report a problem with this tap or its Homebrew formula.
+title: "[Homebrew] "
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: OS version and CPU architecture
+      placeholder: e.g. macOS on Apple silicon, or Linux x86_64
+    validations:
+      required: true
+  - type: input
+    id: brew
+    attributes:
+      label: Homebrew version
+      description: Output of brew --version.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the command, expected result, and relevant error. Remove usernames, private paths, credentials, IP addresses, and location details.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Anything you already tried?

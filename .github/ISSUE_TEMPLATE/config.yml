@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Netspeed CLI bugs and feature requests
+    url: https://github.com/mapleDevJS/netspeed-cli/issues
+    about: Report measurement, output, platform behavior, or feature requests upstream.
+  - name: Private security report
+    url: https://github.com/mapleDevJS/netspeed-cli/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
